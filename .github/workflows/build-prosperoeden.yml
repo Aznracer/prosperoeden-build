@@ -18,7 +18,7 @@ jobs:
             ca-certificates python3 python3-venv python3-mako python3-yaml python3-packaging python3-ply python3-pip \
             build-essential patch file zip bsdextrautils libclang-rt-18-dev \
             clang-21 lld-21 llvm-21 llvm-21-dev libclang-rt-21-dev libclang-21-dev libclang-cpp21-dev \
-            libclc-21 libclc-21-dev libllvmspirvlib-21-dev spirv-headers libexpat1-dev zlib1g-dev
+            libclc-21 libclc-21-dev libllvmspirvlib-21-dev spirv-headers spirv-tools-dev libexpat1-dev zlib1g-dev libzstd-dev libelf-dev libdrm-dev
           ln -sf /usr/bin/llvm-config-21 /usr/local/bin/llvm-config
           git config --global --add safe.directory '*'
       - uses: actions/checkout@v4
