@@ -20,6 +20,12 @@ jobs:
           repository: heydemoura/ProsperoEden
           ref: v1.000.040
           path: src
+      - name: Point dead links at mirrors
+        run: |
+          sed -i \
+            -e 's#blackbearreloaded/ps5-opengl/#JVK3R/ps5-opengl/#' \
+            -e 's#blackbearreloaded/ps5-native-app-boilerplate#drakmor/ps5-native-app-boilerplate#' \
+            src/tools/deps.json
       - name: Check tools
         run: make -C src toolchain
       - name: Build
