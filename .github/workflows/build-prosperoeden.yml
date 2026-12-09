@@ -6,6 +6,8 @@ jobs:
     runs-on: ubuntu-latest
     container: ubuntu:26.04
     timeout-minutes: 350
+    env:
+      LLVM_CONFIG: /usr/bin/llvm-config-21
     steps:
       - name: Install host tools
         run: |
@@ -13,7 +15,11 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -y \
             clang-18 lld-18 llvm-18 g++ cmake ninja-build ccache make nasm meson rsync git \
             glslang-tools spirv-tools bison flex curl wget unzip xz-utils pkg-config \
-            ca-certificates python3 python3-venv python3-mako python3-yaml
+            ca-certificates python3 python3-venv python3-mako python3-yaml python3-packaging python3-ply python3-pip \
+            build-essential patch file zip bsdextrautils libclang-rt-18-dev \
+            clang-21 lld-21 llvm-21 llvm-21-dev libclang-rt-21-dev libclang-21-dev libclang-cpp21-dev \
+            libclc-21 libclc-21-dev libllvmspirvlib-21-dev spirv-headers libexpat1-dev zlib1g-dev
+          ln -sf /usr/bin/llvm-config-21 /usr/local/bin/llvm-config
           git config --global --add safe.directory '*'
       - uses: actions/checkout@v4
         with:
@@ -26,6 +32,7 @@ jobs:
             -e 's#blackbearreloaded/ps5-opengl/#JVK3R/ps5-opengl/#' \
             -e 's#blackbearreloaded/ps5-native-app-boilerplate#drakmor/ps5-native-app-boilerplate#' \
             src/tools/deps.json
+          sed -i -e "s/=24/=$(nproc)/g" -e "s/-j24/-j$(nproc)/" src/tools/build-radv-dependencies.sh
       - name: Check tools
         run: make -C src toolchain
       - name: Build
