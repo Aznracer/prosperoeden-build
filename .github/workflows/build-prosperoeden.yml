@@ -1,0 +1,30 @@
+name: Build ProsperoEden
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 350
+    steps:
+      - name: Install host tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            clang-18 lld-18 llvm-18 g++ cmake ninja-build ccache make nasm meson rsync git \
+            glslang-tools spirv-tools bison flex curl wget unzip xz-utils pkg-config \
+            ca-certificates python3 python3-venv python3-mako python3-yaml
+          git config --global --add safe.directory '*'
+      - uses: actions/checkout@v4
+        with:
+          repository: heydemoura/ProsperoEden
+          ref: v1.000.040
+          path: src
+      - name: Check tools
+        run: make -C src toolchain
+      - name: Build
+        run: make -C src release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProsperoEden
+          path: src/dist/
